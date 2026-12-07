@@ -6,6 +6,7 @@ pipeline {
                 echo 'Установка зависимостей и клонирование...'
                 dir('ansible') {
                     ansiblePlaybook(
+                        installation: 'ansible',
                         playbook: 'site.yml',
                         inventory: 'inventory/prod/hosts',
                         tags: 'deploy',
@@ -19,6 +20,7 @@ pipeline {
                 echo 'Запуск контейнеров через Docker Compose...'
                 dir('ansible') {
                     ansiblePlaybook(
+                        installation: 'ansible',
                         playbook: 'site.yml',
                         inventory: 'inventory/prod/hosts',
                         tags: 'up',
