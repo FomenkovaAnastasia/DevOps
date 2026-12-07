@@ -17,13 +17,13 @@
   tags: checkout
 
 - name: Запуск контейнеров
-  command: docker compose up -d --build
+  command: docker compose -f /var/jenkins_home/workspace/DevOps_Lab_4/docker-compose.yml up -d --build
   args:
-    chdir: /opt/microservices
+    chdir: /var/jenkins_home/workspace/DevOps_Lab_4
   tags: up
 
 - name: Остановка контейнеров
-  command: docker compose down
+  command: docker compose -f /var/jenkins_home/workspace/DevOps_Lab_4/docker-compose.yml down
   args:
-    chdir: /opt/microservices
+    chdir: /var/jenkins_home/workspace/DevOps_Lab_4
   tags: down
